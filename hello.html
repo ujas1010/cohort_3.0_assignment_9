@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productivity Dashboard</title>
+    <link rel="icon" href="assets/favicon/favicon.ico" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <video id="bgVideo" autoplay muted loop playsinline>
+      <source src="assets/video/sunrise.mp4" type="video/mp4" />
+    </video>
+    <div class="overlay"></div>
+    <nav>
+      <div class="logo">
+        <i class="ri-dashboard-fill"></i>
+        <h2>Productivity Dashboard</h2>
+      </div>
+      <div class="nav-right">
+        <button id="themeBtn">
+          <i class="ri-sun-line"></i>
+        </button>
+        <a href="https://github.com/ujas1010" target="_blank">
+          <i class="ri-github-fill"></i>
+        </a>
+      </div>
+    </nav>
+    <main class="container">
+      <section class="weather-card glass">
+        <div class="weather-header">
+          <div class="weather-left">
+            <p class="date" id="currentDate">Tuesday, 15 July</p>
+            <h1 class="time" id="currentTime">07:35 PM</h1>
+            <h2 class="city" id="cityName">Ahmedabad</h2>
+          </div>
+          <div class="weather-right">
+            <img
+              id="weatherIcon"
+              src="https://cdn.weatherapi.com/weather/64x64/day/113.png"
+              alt="Weather Icon"
+            />
+          </div>
+        </div>
+        <div class="temperature-section">
+          <h1 id="temperature">34°</h1>
+          <h3 id="condition">Partly Cloudy</h3>
+        </div>
+        <div class="weather-details">
+          <div class="detail-card">
+            <i class="ri-temp-hot-line"></i>
+            <h5>Feels Like</h5>
+            <p id="heatIndex">36°C</p>
+          </div>
+          <div class="detail-card">
+            <i class="ri-water-percent-line"></i>
+            <h5>Humidity</h5>
+            <p id="humidity">62%</p>
+          </div>
+          <div class="detail-card">
+            <i class="ri-windy-line"></i>
+            <h5>Wind</h5>
+            <p id="wind">10 km/h</p>
+          </div>
+          <div class="detail-card">
+            <i class="ri-rainy-line"></i>
+            <h5>Rain</h5>
+            <p id="precipitation">15%</p>
+          </div>
+          <div class="detail-card">
+            <i class="ri-sun-line"></i>
+            <h5>Sunrise</h5>
+            <p id="sunrise">05:58 AM</p>
+          </div>
+          <div class="detail-card">
+            <i class="ri-moon-clear-line"></i>
+            <h5>Sunset</h5>
+            <p id="sunset">07:18 PM</p>
+          </div>
+        </div>
+      </section>
+      <aside class="dock-container">
+        <div class="dock-item" data-target="todo">
+          <img src="assets/image/to-do list.jpg" class="preview-img" alt="" />
+          <div class="video-box">
+            <video class="preview-video" loop preload="metadata">
+              <source src="assets/video/to-do list.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="dock-info">
+            <h3>To Do List</h3>
+            <p>Organize your daily tasks</p>
+          </div>
+        </div>
+        <div class="dock-item" data-target="planner">
+          <img src="assets/image/daily_paln.jpg" class="preview-img" alt="" />
+          <video class="preview-video" muted loop preload="metadata">
+            <source src="assets/video/daily_plan.mp4" type="video/mp4" />
+          </video>
+          <div class="dock-info">
+            <h3>Daily Planner</h3>
+            <p>Plan your complete day</p>
+          </div>
+        </div>
+        <div class="dock-item" data-target="quote">
+          <img src="assets/image/motivation.jpg" class="preview-img" alt="" />
+          <video class="preview-video" muted loop preload="metadata">
+            <source src="assets/video/motivation.mp4" type="video/mp4" />
+          </video>
+          <div class="dock-info">
+            <h3>Motivation</h3>
+            <p>Daily inspirational quotes</p>
+          </div>
+        </div>
+        <div class="dock-item" data-target="pomodoro">
+          <img src="assets/image/study_session.jpg" class="preview-img" alt="" />
+          <video class="preview-video" muted loop preload="metadata">
+            <source src="assets/video/study_session.mp4" type="video/mp4" />
+          </video>
+          <div class="dock-info">
+            <h3>Focus Mode</h3>
+            <p>Pomodoro Timer</p>
+          </div>
+        </div>
+        <div class="dock-item" data-target="goals">
+          <img src="assets/image/goal.jpg" class="preview-img" alt="" />
+          <video class="preview-video" muted loop preload="metadata">
+            <source src="assets/video/target.mp4" type="video/mp4" />
+          </video>
+          <div class="dock-info">
+            <h3>Daily Goals</h3>
+            <p>Track your progress</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <div class="modal" id="todo">
+      <div class="modal-card glass">
+        <button class="close">
+          <i class="ri-close-large-line"></i>
+        </button>
+        <h1>To Do List</h1>
+        <p class="subtitle">Keep track of your daily tasks.</p>
+        <div class="todo-input">
+          <input type="text" id="taskInput" placeholder="Add a new task..." />
+          <button id="addTask">
+            <i class="ri-add-line"></i>
+          </button>
+        </div>
+        <div class="task-list"></div>
+      </div>
+    </div>
+    <div class="modal" id="planner">
+      <div class="modal-card glass">
+        <button class="close">
+          <i class="ri-close-large-line"></i>
+        </button>
+        <h1>Daily Planner</h1>
+        <p class="subtitle">Organize your complete day.</p>
+        <div class="planner-input">
+          <input type="text" id="planTitle" placeholder="Task" />
+          <input type="time" id="planTime" />
+          <button id="addPlan">
+            <i class="ri-add-line"></i>
+          </button>
+        </div>
+        <div class="planner-list"></div>
+      </div>
+    </div>
+    <div class="modal" id="goals">
+      <div class="modal-card glass">
+        <button class="close">
+          <i class="ri-close-large-line"></i>
+        </button>
+        <h1>Daily Goals</h1>
+        <p class="subtitle">Stay focused on what matters.</p>
+        <div class="goal-input">
+          <input type="text" id="goalInput" placeholder="Enter goal..." />
+          <button id="addGoal">
+            <i class="ri-add-line"></i>
+          </button>
+        </div>
+        <div class="goal-list"></div>
+      </div>
+    </div>
+    <div class="modal" id="quote">
+      <!-- <div class="modal" id="quote"> -->
+      <div class="modal-card glass quote-modal">
+        <button class="close">
+          <i class="ri-close-large-line"></i>
+        </button>
+        <div class="quote-icon">
+          <i class="ri-double-quotes-l"></i>
+        </div>
+        <h5>QUOTE OF THE DAY</h5>
+        <h2 id="quoteText">
+          Success is the sum of small efforts repeated every day.
+        </h2>
+        <p id="quoteAuthor">— Robert Collier</p>
+        <div class="quote-buttons">
+          <button id="newQuote">
+            <i class="ri-refresh-line"></i>
+            New Quote
+          </button>
+          <button id="copyQuote">
+            <i class="ri-file-copy-line"></i>
+            Copy Quote
+          </button>
+          <button id="favoriteQuote">
+            <i class="ri-heart-fill"></i>
+            Favorite
+          </button>
+        </div>
+        <div class="favorites-section">
+          <h4
+            style="
+              font-size: 16px;
+              margin-bottom: 15px;
+              color: #57c5ff;
+              letter-spacing: 2px;
+            "
+          >
+            FAVORITE QUOTES
+          </h4>
+          <div class="favorite-quotes-list"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal" id="pomodoro">
+      <div class="modal-card glass focus-modal">
+        <button class="close">
+          <i class="ri-close-large-line"></i>
+        </button>
+        <h5>FOCUS MODE</h5>
+        <h1>Study Session</h1>
+        <div class="timer-circle">
+          <svg viewBox="0 0 320 320" width="320" height="320">
+            <defs>
+              <linearGradient
+                id="timerGradient"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stop-color="#57c5ff" />
+                <stop offset="100%" stop-color="#7c4dff" />
+              </linearGradient>
+            </defs>
+            <circle class="bg-ring" cx="160" cy="160" r="140"></circle>
+            <circle
+              class="progress-ring"
+              cx="160"
+              cy="160"
+              r="140"
+              stroke="url(#timerGradient)"
+            ></circle>
+          </svg>
+
+          <div class="timer-content">
+            <span class="session-name">Work Time</span>
+            <h2 id="timer">25:00</h2>
+          </div>
+        </div>
+        <div class="timer-buttons">
+          <button id="startTimer">
+            <i class="ri-play-fill"></i>
+            Start
+          </button>
+          <button id="pauseTimer">
+            <i class="ri-pause-fill"></i>
+            Pause
+          </button>
+          <button id="resetTimer">
+            <i class="ri-restart-line"></i>
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="toast">
+      <i class="ri-checkbox-circle-fill"></i>
+      <span>Task Added Successfully</span>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
